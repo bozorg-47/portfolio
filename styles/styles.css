@@ -207,6 +207,12 @@ body.light-mode::before,body.light-mode::after{opacity:.13}
 .contact.active .contact-item:nth-child(4){animation-delay:0.55s}
 @media (max-width:620px){.chip{display:none}}
 
+
+/* ---- Disable text selection (form fields stay usable) ---- */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+
 /* Accessibility */
 .control:focus-visible,.theme-btn:focus-visible,.main-btn:focus-visible,.icon:focus-visible,.contact-icon a:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (hover:none){.hover-items{opacity:1;transform:none}}

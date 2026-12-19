@@ -10,6 +10,7 @@
             document.querySelector(".active").classList.remove("active");
             document.getElementById(button.dataset.id).classList.add("active");
             window.scrollTo(0, 0);
+            if (button.dataset.id === "about") countUp();
         };
         button.addEventListener("click", show);
         button.addEventListener("keydown", e => {
@@ -51,6 +52,40 @@
                 "mailto:bozorg.shkn9@gmail.com" +
                 "?subject=" + encodeURIComponent(data.get("subject")) +
                 "&body=" + encodeURIComponent(body);
+        });
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Typing animation for the Bozorg_47 handle
+    const typed = document.querySelector(".typed");
+    if (typed && !reduceMotion) {
+        const text = typed.textContent.trim();
+        let i = 0, dir = 1;
+        const tick = () => {
+            typed.textContent = text.slice(0, i);
+            if (dir === 1) {
+                if (i < text.length) { i++; setTimeout(tick, 110); }
+                else { dir = -1; setTimeout(tick, 3500); }
+            } else if (i > 0) { i--; setTimeout(tick, 60); }
+            else { dir = 1; setTimeout(tick, 700); }
+        };
+        typed.textContent = "";
+        setTimeout(tick, 900);
+    }
+
+    // Count-up for the About numbers
+    const nums = [...document.querySelectorAll(".large-text")].map(n => ({ n, t: parseInt(n.textContent, 10) }));
+    function countUp() {
+        if (reduceMotion) return;
+        nums.forEach(({ n, t }) => {
+            const start = performance.now();
+            const step = now => {
+                const p = Math.min((now - start) / 1200, 1);
+                n.textContent = Math.round(t * (1 - Math.pow(1 - p, 3)));
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
         });
     }
 })();

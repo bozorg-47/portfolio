@@ -321,10 +321,10 @@ section {
   width: 75%;
 }
 .about-stats .progress-bars .progress-bar .progress-con .progress .Django {
-  width: 80%;
+  width: 75%;
 }
 .about-stats .progress-bars .progress-bar .progress-con .progress .python {
-  width: 70%;
+  width: 75%;
 }
 
 .stat-title {
@@ -972,6 +972,62 @@ section {
   }
   .main-title h2 .bg-text {
     font-size: 4rem;
+  }
+}
+
+
+/* ---- Added: accessibility, form button, touch devices ---- */
+.contact-info a,
+.contact-item a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button.main-btn {
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.control:focus-visible,
+.theme-btn:focus-visible,
+.main-btn:focus-visible,
+.icon:focus-visible,
+.contact-icon a:focus-visible,
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.portfolio-item:focus-within .hover-items {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Phones and tablets have no hover, so always show the project title and link */
+@media (hover: none) {
+  .portfolios .portfolio-item .hover-items {
+    opacity: 1;
+    transform: none;
+    height: auto;
+    top: auto;
+    bottom: 0;
+    padding: 1rem;
+    border-radius: 0 0 15px 15px;
+  }
+  .portfolios .portfolio-item .hover-items h3 {
+    font-size: 1.1rem;
+    margin-bottom: .6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 

@@ -102,4 +102,20 @@
             });
         });
     }
+
+    // Swipe left/right to move between pages on touch screens
+    let sx = 0, sy = 0;
+    document.addEventListener("touchstart", e => {
+        sx = e.changedTouches[0].clientX;
+        sy = e.changedTouches[0].clientY;
+    }, { passive: true });
+    document.addEventListener("touchend", e => {
+        if (e.target.closest("input, textarea")) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+        const i = controls.findIndex(c => c.classList.contains("active-btn"));
+        const next = controls[i + (dx < 0 ? 1 : -1)];
+        if (next) next.click();
+    }, { passive: true });
 })();

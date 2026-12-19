@@ -232,3 +232,49 @@ input,textarea{-webkit-user-select:text;user-select:text}
   .portfolios,.i-c-2{grid-template-columns:1fr}
   .contact-item{grid-template-columns:1fr}
 }
+
+/* ---- Mobile polish ---- */
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.container{min-height:100vh;min-height:100dvh}
+@keyframes dropup{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translateX(-50%)}}
+
+@media (max-width:900px){
+  .header{padding-top:5.5rem}
+  .header-content{min-height:auto;gap:2.8rem;text-align:center}
+  .right-header p{margin-inline:auto}
+  .handle,.btn-con{justify-content:center}
+  .left-header{max-width:min(300px,72vw)}
+  .timeline{margin-left:.6rem}
+}
+@media (max-width:620px){
+  .container,.header{padding:4.8rem 1.25rem calc(7rem + env(safe-area-inset-bottom))}
+  .controls{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:min(92vw,380px);justify-content:space-around;padding:.35rem;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:dropup .8s ease-out both}
+  .control{flex:1;flex-direction:column;justify-content:center;gap:.2rem;padding:.55rem .3rem;font-size:.72rem;border-radius:22px}
+  .control span{display:block}
+  .control i{font-size:1.05rem}
+  .theme-btn{top:.8rem;right:.9rem;width:44px;height:44px}
+  .chip{display:flex;width:42px;height:42px;border-radius:13px;font-size:1.25rem}
+  .chip.c1{left:-12px}.chip.c2{right:-14px}.chip.c3{left:-8px}
+  .name{font-size:1.9rem}.name span{font-size:2.5rem}
+  .right-header p{font-size:1.05rem}
+  .btn-con,.submit-btn{width:100%}
+  .main-btn{width:100%;justify-content:center}
+  .main-title{margin-bottom:1.8rem}
+  .stat-title,.left-about h4,.left-contact h4{font-size:1.4rem}
+  .about-item{padding:1.2rem}.large-text{font-size:2.2rem}
+  .about-container{gap:2rem;margin-bottom:3rem}
+  .about-stats{margin-bottom:3rem}
+  .timeline-item{padding-left:1.8rem}
+  .contact-form{padding:1.2rem}
+  .contact-item p,.contact-item a{overflow-wrap:anywhere}
+  .contact-icon{justify-content:center}
+  body::before,body::after{width:60vmax;height:60vmax;filter:blur(60px)}
+}
+@media (max-height:520px) and (orientation:landscape){.header-content{min-height:auto}}
+@media (hover:none){
+  .main-btn:active,.control:active{transform:scale(.96)}
+  .skill-tags li:hover{translate:none;background:var(--surface);border-color:var(--line)}
+  .about-item:hover{background:none}
+  .main-btn:hover::after{transform:translateX(-120%)}
+}

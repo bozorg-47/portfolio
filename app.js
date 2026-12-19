@@ -88,4 +88,18 @@
             requestAnimationFrame(step);
         });
     }
+
+    // Background glow gently follows the mouse
+    if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+        let raf = null;
+        window.addEventListener("mousemove", e => {
+            if (raf) return;
+            raf = requestAnimationFrame(() => {
+                const r = document.documentElement.style;
+                r.setProperty("--mx", (e.clientX / window.innerWidth - 0.5).toFixed(3));
+                r.setProperty("--my", (e.clientY / window.innerHeight - 0.5).toFixed(3));
+                raf = null;
+            });
+        });
+    }
 })();

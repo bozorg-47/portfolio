@@ -164,6 +164,49 @@ h1,h2,h3,h4,h5{font-family:var(--display);line-height:1.15;letter-spacing:-.01em
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 
+
+/* ---- More animation ---- */
+body{overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(90px);width:46vmax;height:46vmax;opacity:.2;translate:calc(var(--mx,0)*34px) calc(var(--my,0)*34px);transition:translate .9s ease-out}
+body::before{top:-18vmax;left:-12vmax;background:var(--accent);animation:drift 22s ease-in-out infinite alternate}
+body::after{bottom:-20vmax;right:-14vmax;background:#5b7cff;animation:drift 28s ease-in-out infinite alternate-reverse}
+body.light-mode::before,body.light-mode::after{opacity:.13}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+
+.controls{animation:drop .8s ease-out both}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-24px)}to{opacity:1;transform:translateX(-50%)}}
+.theme-btn i{transition:transform .6s ease}.theme-btn:hover i{transform:rotate(180deg)}
+
+.name span{background:linear-gradient(100deg,var(--text) 35%,var(--accent) 50%,var(--text) 65%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out 1.2s infinite}
+@keyframes sheen{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+
+.chip{position:absolute;z-index:2;width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--accent);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);animation:bob 5s ease-in-out infinite}
+.chip.c1{top:9%;left:-28px}.chip.c2{top:46%;right:-30px;animation-delay:-1.7s}.chip.c3{bottom:9%;left:-20px;animation-delay:-3.2s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+.main-btn{position:relative;overflow:hidden}
+.main-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.main-btn:hover::after{transform:translateX(120%);transition:transform .7s ease}
+.main-btn:hover .btn-icon i{animation:nudge .7s ease}
+@keyframes nudge{40%{transform:translateY(4px)}70%{transform:translateY(-2px)}}
+
+.container.active .main-title h2::after{animation:grow .8s .25s ease-out both}
+@keyframes grow{from{width:0}}
+.skill-tags li{transition:translate .25s,border-color .25s,background .25s;cursor:default}
+.skill-tags li:hover{translate:0 -3px;border-color:var(--accent);background:var(--line)}
+.about-item{transition:background .3s}.about-item:hover{background:var(--line)}
+.timeline-item:first-child .tl-icon{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+
+.contact.active .contact-item,.contact.active .contact-icon{animation:rise .6s ease-out both}
+.contact.active .contact-icon{animation-delay:.6s}
+.contact.active .contact-form{animation:pop .7s .2s ease-out both}
+.contact.active .contact-item:nth-child(1){animation-delay:0.25s}
+.contact.active .contact-item:nth-child(2){animation-delay:0.35s}
+.contact.active .contact-item:nth-child(3){animation-delay:0.45s}
+.contact.active .contact-item:nth-child(4){animation-delay:0.55s}
+@media (max-width:620px){.chip{display:none}}
+
 /* Accessibility */
 .control:focus-visible,.theme-btn:focus-visible,.main-btn:focus-visible,.icon:focus-visible,.contact-icon a:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (hover:none){.hover-items{opacity:1;transform:none}}
